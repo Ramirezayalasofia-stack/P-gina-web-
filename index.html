@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión del Riesgo | Portal Educativo Col</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003049;
+            --danger: #d62828;
+            --warning: #f77f00;
+            --accent: #fcbf49;
+            --safe: #457b9d;
+            --light: #eae2b7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background:
+                linear-gradient(135deg, rgba(0,48,73,0.82) 0%, rgba(0,80,115,0.82) 100%),
+                url('https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=1600&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            border-bottom: 8px solid var(--warning);
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.45);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.45);
+        }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.25s ease;
+            border: 2px solid transparent;
+        }
+
+        nav a:hover {
+            border-color: var(--warning);
+            color: var(--warning);
+            background-color: #fff9f0;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            border-top: 5px solid var(--danger);
+            overflow: hidden;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            max-height: 420px;
+            overflow: hidden;
+            border-radius: 18px;
+            margin-bottom: 1.5rem;
+            background: #f3f5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        h2 {
+            color: var(--danger);
+            font-size: 2.2rem;
+            border-left: 10px solid var(--warning);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .info-icon-img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 1rem;
+            align-items: stretch;
+        }
+
+        .risk-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            min-height: 420px;
+        }
+
+        .card-image-small {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .risk-card-body {
+            padding: 1rem 1rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .risk-card h4 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .risk-card p {
+            margin: 0;
+            line-height: 1.6;
+            color: #355066;
+            font-size: 0.98rem;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 1rem;
+        }
+
+        .preview-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--warning);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #dfe8ef;
+        }
+
+        .preview-body {
+            padding: 1rem 1rem 1.3rem;
+        }
+
+        .preview-body h4 {
+            margin: 0 0 0.7rem;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .preview-body p {
+            margin: 0 0 1rem;
+            color: #355066;
+            line-height: 1.6;
+        }
+
+        .preview-btn {
+            display: inline-block;
+            background: var(--danger);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .preview-btn:hover {
+            background: #b61f1f;
+        }
+
+        .kit-flex {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .kit-items-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .opcion-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            text-align: left;
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .external-preview {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            align-items: center;
+            background: #f7f9fb;
+            border: 1px solid #e3e8ee;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .external-preview-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .external-preview-body h4 {
+            margin: 0 0 0.6rem;
+            color: var(--primary);
+        }
+
+        .external-preview-body p {
+            margin: 0 0 1rem;
+            color: #355066;
+            line-height: 1.6;
+        }
+
+        .sopa-wrapper {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sopa-grid {
+            display: grid;
+            grid-template-columns: repeat(14, 40px);
+            gap: 6px;
+            background: var(--primary);
+            padding: 18px;
+            border-radius: 14px;
+        }
+
+        .sopa-grid span {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border-radius: 6px;
+            border: 1px solid #d7e0e8;
+        }
+
+        .quiz-static {
+            margin-top: 1rem;
+            background: #f1f1f1;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #d9d9d9;
+        }
+
+        .quiz-question p {
+            margin-bottom: 0.7rem;
+        }
+
+        .quiz-question label {
+            display: block;
+            margin: 0.45rem 0;
+            padding: 0.65rem 0.8rem;
+            background: white;
+            border: 1px solid #d8e0e8;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .quiz-question input {
+            margin-right: 0.6rem;
+        }
+
+        .quiz-respuestas {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            border-left: 5px solid var(--warning);
+        }
+
+        .quiz-respuestas h4 {
+            margin-top: 0;
+            color: var(--danger);
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 4rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 992px) {
+            .risk-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .external-preview {
+                grid-template-columns: 1fr;
+            }
+
+            .external-preview-image {
+                height: 220px;
+            }
+
+            .preview-image {
+                height: 200px;
+            }
+
+            .sopa-grid {
+                grid-template-columns: repeat(7, 36px);
+            }
+
+            .sopa-grid span {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .risk-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .risk-card {
+                min-height: auto;
+            }
+
+            .card-image-small {
+                height: 230px;
+            }
+
+            .card {
+                padding: 1.2rem 1.2rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Gestión del Riesgo Escolar</h1>
+        <p>Prevención, Educación y Seguridad para la Comunidad Educativa de Colombia</p>
+    </header>
+
+    <nav>
+        <a href="#info">Fundamentos</a>
+        <a href="#riesgos">Riesgos Naturales</a>
+        <a href="#videos">Videoteca</a>
+        <a href="#plan">Plan de Evacuación</a>
+        <a href="#kit">Kit de Emergencia</a>
+        <a href="#juegos">Actividades</a>
+    </nav>
+
+    <section id="info">
+        <div class="card">
+            <div class="image-wrapper">
+                <img src="escuela_segura.jpg" alt="Niños aprendiendo seguridad" class="card-image">
+            </div>
+
+            <h2>1. Introducción y Marco Fundamental</h2>
+            <p>La Gestión del Riesgo es un proceso social orientado a la reducción del riesgo de desastres en las instituciones educativas.</p>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1055/1055644.png" alt="Icono Conocimiento" class="info-icon-img">
+                    <h4>Proceso 1: Conocimiento</h4>
+                    <p>Identificación de escenarios de riesgo y monitoreo de amenazas.</p>
+                </div>
+
+                <div class="info-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1672/1672451.png" alt="Icono Reducción" class="info-icon-img">
+                    <h4>Proceso 2: Reducción</h4>
+                    <p>Intervención para disminuir vulnerabilidades existentes.</p>
+                </div>
+
+                <div class="info-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991613.png" alt="Icono Manejo" class="info-icon-img">
+                    <h4>Proceso 3: Manejo</h4>
+                    <p>Preparación para la respuesta y planes de contingencia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="riesgos">
+        <h2>2. Principales Amenazas Naturales</h2>
+
+        <div class="risk-grid">
+            <article class="risk-card">
+                <img src="terremoto.jpeg" alt="Terremoto" class="card-image-small">
+                <div class="risk-card-body">
+                    <h4>Sismos</h4>
+                    <p>Colombia es una zona de alta actividad sísmica.</p>
+                </div>
+            </article>
+
+            <article class="risk-card">
+                <img src="inundacion.jpeg" alt="Inundación" class="card-image-small">
+                <div class="risk-card-body">
+                    <h4>Inundaciones</h4>
+                    <p>Comunes en épocas invernales por desbordamiento de ríos.</p>
+                </div>
+            </article>
+
+            <article class="risk-card">
+                <img src="incendio.jpeg" alt="Incendio" class="card-image-small">
+                <div class="risk-card-body">
+                    <h4>Incendios</h4>
+                    <p>Riesgos estructurales o forestales en épocas de sequía.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="videos">
+        <h2>3. Videoteca de Prevención Escolar</h2>
+
+        <div class="preview-grid">
+            <article class="preview-card">
+                <img src="https://img.youtube.com/vi/zTPycGDUTSg/hqdefault.jpg" alt="Video sobre prevención escolar" class="preview-image">
+                <div class="preview-body">
+                    <h4>Video 1: Prevención y gestión del riesgo</h4>
+                    <p>Material audiovisual de apoyo para reforzar prácticas de prevención en la comunidad educativa.</p>
+                    <a href="https://www.youtube.com/watch?v=zTPycGDUTSg" target="_blank" class="preview-btn">Ver video</a>
+                </div>
+            </article>
+
+            <article class="preview-card">
+                <img src="https://img.youtube.com/vi/t6erzSAA7K4/hqdefault.jpg" alt="Video sobre evacuación escolar" class="preview-image">
+                <div class="preview-body">
+                    <h4>Video 2: Evacuación y respuesta</h4>
+                    <p>Recomendaciones sobre evacuación, organización y comportamiento ante emergencias.</p>
+                    <a href="https://www.youtube.com/watch?v=t6erzSAA7K4" target="_blank" class="preview-btn">Ver video</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="plan">
+        <div class="card">
+            <h2>4. Protocolo y Plan de Evacuación</h2>
+            <div class="kit-flex">
+                <div style="flex:1">
+                    <ol>
+                        <li><b>Alerta:</b> Sonido de alarma.</li>
+                        <li><b>Calma:</b> Seguir instrucciones.</li>
+                        <li><b>Salida:</b> Rutas señalizadas.</li>
+                        <li><b>Punto de Encuentro:</b> Verificación de lista.</li>
+                    </ol>
+                </div>
+                <div style="flex:1; text-align:center;">
+                    <img src="https://via.placeholder.com/500x350.png?text=Mapa+de+Evacuación" alt="Mapa de evacuación" style="max-width:100%; border-radius:10px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kit">
+        <div class="card" style="border-top-color: var(--warning);">
+            <h2>5. Kit de Emergencia Escolar</h2>
+            <div class="kit-flex">
+                <img src="mochila.jpeg" alt="Mochila de emergencia" style="width:150px; height:150px; object-fit:cover; border-radius:12px;">
+                <div class="kit-items-grid">
+                    <div class="opcion-btn">🔦 Linterna</div>
+                    <div class="opcion-btn">🩹 Botiquín</div>
+                    <div class="opcion-btn">💧 Agua</div>
+                    <div class="opcion-btn">📻 Radio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="juegos">
+        <h2>6. Zona de Evaluación y Refuerzo</h2>
+
+        <div class="card" style="border-top-color: var(--warning);">
+            <h3>Desafío: Prevención de Incendios Forestales</h3>
+            <p>Accede a esta actividad interactiva para reforzar conocimientos sobre prevención y respuesta ante incendios.</p>
+
+            <div class="external-preview">
+                <img src="incendio.jpeg" alt="Actividad de prevención de incendios" class="external-preview-image">
+                <div class="external-preview-body">
+                    <h4>Actividad interactiva Ready.gov</h4>
+                    <p>Se abre en una nueva pestaña para una mejor compatibilidad y experiencia visual.</p>
+                    <a href="https://www.ready.gov/kids/games/data/dm-spanish/wildfire.html" target="_blank" class="preview-btn">Abrir actividad</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Simulador de Prevención de Incendios</h3>
+
+            <div class="external-preview">
+                <img src="incendio.jpeg" alt="Simulador de prevención de incendios" class="external-preview-image">
+                <div class="external-preview-body">
+                    <h4>Simulador en Educaplay</h4>
+                    <p>Accede al juego educativo en una nueva pestaña para evitar errores de incrustación.</p>
+                    <a href="https://es.educaplay.com/juego/22711084-juego_de_prevencion_de_incendios.html" target="_blank" class="preview-btn">Abrir simulador</a>
+                </div>
+            </div>
+        </div>
+	<div class="card">
+    <h3>Simulador de Sismos o Terremotos</h3>
+
+    <div class="external-preview">
+        <img src="terremoto.jpeg" alt="Simulador de sismos o terremotos" class="external-preview-image">
+        <div class="external-preview-body">
+            <h4>Actividad educativa sobre sismos</h4>
+            <p>Accede al recurso interactivo en una nueva pestaña para reforzar conocimientos sobre prevención, respuesta y seguridad ante terremotos.</p>
+            <a href="https://es.educaplay.com/recursos-educativos/9805398-sismos_o_terremotos.html" target="_blank" class="preview-btn">Abrir simulador</a>
+        </div>
+    </div>
+</div>
+
+        <div class="card">
+            <h3>Sopa de Letras: Conceptos Técnicos</h3>
+            <p>Encuentra estas palabras: <b>RIESGO, AMENAZA, EVACUACION, BRIGADA, KIT, SIMULACRO, PREVENCION</b></p>
+
+            <div class="sopa-wrapper">
+                <div class="sopa-grid">
+                    <span>V</span><span>U</span><span>L</span><span>N</span><span>E</span><span>R</span><span>A</span><span>B</span><span>I</span><span>L</span><span>I</span><span>D</span><span>A</span><span>D</span>
+                    <span>S</span><span>I</span><span>M</span><span>U</span><span>L</span><span>A</span><span>C</span><span>R</span><span>O</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span>
+                    <span>T</span><span>U</span><span>V</span><span>W</span><span>B</span><span>R</span><span>I</span><span>G</span><span>A</span><span>D</span><span>A</span><span>X</span><span>Y</span><span>Z</span>
+                    <span>A</span><span>P</span><span>R</span><span>E</span><span>V</span><span>E</span><span>N</span><span>C</span><span>I</span><span>O</span><span>N</span><span>B</span><span>C</span><span>D</span>
+                    <span>R</span><span>I</span><span>E</span><span>S</span><span>G</span><span>O</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span>
+                    <span>A</span><span>M</span><span>E</span><span>N</span><span>A</span><span>Z</span><span>A</span><span>M</span><span>N</span><span>Ñ</span><span>O</span><span>P</span><span>Q</span><span>R</span>
+                    <span>E</span><span>V</span><span>A</span><span>C</span><span>U</span><span>A</span><span>C</span><span>I</span><span>O</span><span>N</span><span>S</span><span>T</span><span>U</span><span>V</span>
+                    <span>K</span><span>I</span><span>T</span><span>W</span><span>X</span><span>Y</span><span>Z</span><span>A</span><span>B</span><span>P</span><span>L</span><span>A</span><span>N</span><span>C</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="quiz-card">
+            <h3>Quiz de Conocimientos (10 Preguntas)</h3>
+
+            <div class="quiz-static">
+                <div class="quiz-question">
+                    <p><b>1. ¿Qué hacer ante una alarma?</b></p>
+                    <label><input type="radio" name="q1"> Cerrar todo</label>
+                    <label><input type="radio" name="q1"> Mantener la calma</label>
+                    <label><input type="radio" name="q1"> Correr</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>2. ¿Qué indica el color naranja en señalización?</b></p>
+                    <label><input type="radio" name="q2"> Obligación</label>
+                    <label><input type="radio" name="q2"> Prohibición</label>
+                    <label><input type="radio" name="q2"> Advertencia</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>3. ¿Con qué frecuencia deben realizarse simulacros?</b></p>
+                    <label><input type="radio" name="q3"> Cada 5 años</label>
+                    <label><input type="radio" name="q3"> Anual</label>
+                    <label><input type="radio" name="q3"> Opcional</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>4. En caso de humo por incendio, lo mejor es:</b></p>
+                    <label><input type="radio" name="q4"> Usar ascensor</label>
+                    <label><input type="radio" name="q4"> Correr</label>
+                    <label><input type="radio" name="q4"> Gatear</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>5. ¿Qué es una amenaza?</b></p>
+                    <label><input type="radio" name="q5"> Daño causado</label>
+                    <label><input type="radio" name="q5"> Factor externo de riesgo</label>
+                    <label><input type="radio" name="q5"> Falta de dinero</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>6. ¿Quién lidera normalmente en el aula durante una evacuación?</b></p>
+                    <label><input type="radio" name="q6"> Representante</label>
+                    <label><input type="radio" name="q6"> Docente</label>
+                    <label><input type="radio" name="q6"> Cualquiera</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>7. ¿Cuál es el lugar seguro final durante una evacuación?</b></p>
+                    <label><input type="radio" name="q7"> Calle</label>
+                    <label><input type="radio" name="q7"> Punto de encuentro</label>
+                    <label><input type="radio" name="q7"> Patio</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>8. ¿Qué elemento es vital en un kit de emergencia?</b></p>
+                    <label><input type="radio" name="q8"> Celular sin carga</label>
+                    <label><input type="radio" name="q8"> Radio con pilas</label>
+                    <label><input type="radio" name="q8"> Silbato roto</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>9. Durante un sismo se debe:</b></p>
+                    <label><input type="radio" name="q9"> Correr</label>
+                    <label><input type="radio" name="q9"> Ir a zonas de seguridad</label>
+                    <label><input type="radio" name="q9"> Mirar por las ventanas</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><b>10. ¿Qué inicia una evacuación formal?</b></p>
+                    <label><input type="radio" name="q10"> Alarma o sirena</label>
+                    <label><input type="radio" name="q10"> Grito</label>
+                    <label><input type="radio" name="q10"> Rumor</label>
+                </div>
+
+                <div class="quiz-respuestas">
+                    <h4>Respuestas correctas</h4>
+                    <ol>
+                        <li>Mantener la calma</li>
+                        <li>Advertencia</li>
+                        <li>Anual</li>
+                        <li>Gatear</li>
+                        <li>Factor externo de riesgo</li>
+                        <li>Docente</li>
+                        <li>Punto de encuentro</li>
+                        <li>Radio con pilas</li>
+                        <li>Ir a zonas de seguridad</li>
+                        <li>Alarma o sirena</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="card" style="background: var(--danger); color: white;">
+            <h2 style="color: white; border-color: white;">Líneas de Emergencia</h2>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                <div><h1>123</h1><p>General</p></div>
+                <div><h1>119</h1><p>Bomberos</p></div>
+                <div><h1>132</h1><p>Cruz Roja</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Portal de Gestión Escolar del Riesgo - Colombia</p>
+    </footer>
+
+</body>
+</html>
